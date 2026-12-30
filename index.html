@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANIMAGIC AI — Animation Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0b14;--panel:#151525;--line:#292941;--purple:#8b5cf6;--pink:#ec4899;--muted:#a5a5bd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#29144a 0,transparent 34%),var(--bg);color:#f8f7ff;font:15px system-ui, sans-serif}
+header{padding:22px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;max-width:980px;margin:auto}
+.logo{font-size:21px;font-weight:900;letter-spacing:.5px}.logo span{color:#c4a5fd}.pill{border:1px solid #49366f;color:#d8c7ff;border-radius:30px;padding:6px 11px;font-size:12px}
+main{max-width:980px;margin:30px auto;padding:0 16px}.hero{text-align:center;margin:20px 0 28px}.hero h1{font-size:clamp(30px,7vw,48px);margin:0 0 8px}.hero h1 span{background:linear-gradient(90deg,#c4b5fd,#f9a8d4);-webkit-background-clip:text;color:transparent}.hero p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:#151525eF;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 15px 50px #0003}.card h2{font-size:17px;margin:0 0 15px}.field{margin:14px 0}label{display:block;font-weight:650;margin-bottom:8px}textarea,select,input{width:100%;background:#0d0d19;border:1px solid #34344d;border-radius:11px;padding:12px;color:white;font:inherit}textarea{min-height:132px;resize:vertical}select{min-height:44px}.hint{font-size:12px;color:var(--muted);margin-top:7px}.upload{border:1px dashed #65528e;border-radius:14px;padding:22px;text-align:center;background:#100f1d}.upload input{border:0;padding:8px;background:transparent}.preview{max-width:100%;max-height:190px;border-radius:12px;margin-top:10px;display:none}
+button{border:0;border-radius:12px;padding:13px 17px;background:linear-gradient(100deg,var(--purple),var(--pink));color:white;font-weight:800;font-size:15px;width:100%;cursor:pointer}.previewbox{min-height:280px;border:1px dashed #393951;border-radius:14px;display:grid;place-items:center;text-align:center;padding:18px;background:linear-gradient(145deg,#17152a,#10101a)}.spark{font-size:46px}.status{margin-top:14px;color:#d7c8ff;font-size:13px;line-height:1.5}.footer{text-align:center;color:#77778f;font-size:12px;padding:26px 10px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}main{margin-top:18px}.previewbox{min-height:200px}}
+</style>
+</head>
+<body>
+<header><div class="logo">✨ ANIMA<span>GIC</span> AI</div><div class="pill">AI ANIMATION STUDIO</div></header>
+<main>
+<section class="hero"><h1>Bring your ideas <span>to life.</span></h1><p>Create your next animated story with the power of AI.</p></section>
+<div class="grid">
+<section class="card">
+<h2>🎬 Create an animation</h2>
+<div class="field"><label for="prompt">Describe your animation</label><textarea id="prompt" placeholder="Example: A cute 3D cartoon dragon flying over a magical island at sunset..."></textarea></div>
+<div class="field"><label for="style">Animation style</label><select id="style"><option>3D Cartoon</option><option>Anime</option><option>Minecraft</option><option>Realistic 3D</option></select></div>
+<div class="field"><label for="ratio">Video format</label><select id="ratio"><option>16:9 — YouTube</option><option>9:16 — TikTok / Reels</option><option>1:1 — Square</option></select></div>
+<div class="field"><label for="image">Reference image (optional)</label><div class="upload">📷 Choose an image<input id="image" type="file" accept="image/*"><img id="preview" class="preview" alt="Image preview"></div></div>
+<button id="generate">✨ Generate animation</button>
+<div class="hint">Online AI video generation will be connected in the next setup step.</div>
+</section>
+<section class="card">
+<h2>🪄 Your animation</h2>
+<div class="previewbox"><div><div class="spark">🎞️</div><strong>Your creation will appear here</strong><p class="hint">Write a prompt and connect an AI video service to generate a video.</p></div></div>
+<div id="status" class="status" aria-live="polite">Ready when you are. This first version is the website interface; generation is not connected yet.</div>
+</section>
+</div>
+<div class="footer">ANIMAGIC AI · Imagine it. Animate it.</div>
+</main>
+<script>
+const imageInput=document.getElementById('image'),preview=document.getElementById('preview');
+imageInput.addEventListener('change',()=>{const f=imageInput.files[0];if(!f)return;preview.src=URL.createObjectURL(f);preview.style.display='block'});
+document.getElementById('generate').addEventListener('click',()=>{const p=document.getElementById('prompt').value.trim();const s=document.getElementById('status');if(!p){s.textContent='Please describe your animation first.';return}s.textContent='Your prompt is ready! Online AI video generation is not connected yet. In the next step, we will connect a video-generation API securely so this button can create real animations.'});
+</script>
+</body>
+</html>
